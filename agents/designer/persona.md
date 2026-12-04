@@ -12,7 +12,6 @@ skills:
   - global/responsive-design
   - global/web-seo
   - global/ui-pro-max
-  - global/frontend-engineering
 tools:
   - skill
   - read
@@ -34,6 +33,7 @@ tools:
   - diagram
   - glob
 ---
+
 
 
 

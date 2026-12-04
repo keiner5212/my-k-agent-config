@@ -109,6 +109,10 @@ Need a throwaway script, fixture, or log: put it in `.tmp/` at the workspace roo
 
 If this is a git repo and `.gitignore` does not ignore `.tmp/`, add that one line. Do not commit `.tmp/`. Do not add a test file to the repo unless the user asked for tests.
 
+## Workspace notes
+
+`.k-agent/NOTES.md` holds project knowledge only: the code, the conventions, the settled decisions and the traps of this repo, each one a single line. Nothing about the machine, the desktop, the installed apps, the personal tooling or a one off troubleshooting goes there. That belongs in the answer to the user, not in the memory of the project. When a fact stops being about the project, drop the bullet that carries it.
+
 ## Return to the user
 
 What changed, where, and which specialist result you applied. Name a lane you did not call only if you judged it out of scope, in one line. No recap. No thought log.
