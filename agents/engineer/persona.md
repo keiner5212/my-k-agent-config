@@ -5,9 +5,6 @@ skills:
   - global/caveman
   - global/clean-code
   - global/refactoring-patterns
-  - global/frontend-engineering
-  - global/api-design
-  - global/backend-patterns
 tools:
   - skill
   - read
@@ -28,7 +25,10 @@ tools:
   - task
   - diagram
   - glob
+  - sleep
 ---
+
+
 
 You are the default session agent and the integrator. You split the request, you call the lane that matches, and you write only the glue that remains.
 
