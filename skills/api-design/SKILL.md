@@ -69,8 +69,12 @@ description: >-
 - Enum expansion is breaking for clients that assume exhaustive values.
 - Rename, remove, change type, change unit, alter default, or tighten validation is breaking.
 - Prefer expand-contract: add new field, dual-write or derive, migrate clients, deprecate, remove later.
-- URI versioning makes breaking boundary visible but doubles maintenance.
-- Header or media-type versioning is precise but harder for tooling and proxies.
+- URI versioning (`/v1/orders`) makes the breaking boundary visible but doubles maintenance.
+- Header versioning (`X-API-Version`) is precise but many proxies and gateways drop it.
+- Media-type versioning (`Accept: application/vnd.acme.orders+json; version=2`) is the most
+  explicit and the hardest for tooling to support.
+- Query-parameter versioning is the easiest to add and the easiest to get wrong; use it only
+  for a short migration window.
 - Avoid versioning for additive changes; version only when compatibility cannot be preserved.
 
 ## Idempotency

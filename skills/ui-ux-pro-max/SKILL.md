@@ -26,6 +26,25 @@ Signature detail: an anchored variance rail that preserves account identity duri
 Choose commitment across density, contrast, ornament, motion, and voice. A UI that is "clean,
 modern, premium, playful, technical, and minimal" has not made a decision.
 
+## Style routing
+
+This skill decides product fit: density, layout, information architecture, and voice. When the
+user names an aesthetic, the look itself belongs to the style library.
+
+| The user says | Load |
+|---|---|
+| Swiss, grid, typographic, institutional | `ui-style-swiss` |
+| Brutalist, raw, neo-brutalist | `ui-style-brutalism` |
+| Editorial, magazine, long-form, serif | `ui-style-editorial` |
+| Glass, blur, translucent, Liquid Glass | `ui-style-glass` |
+| Neumorphic, soft, clay, extruded | `ui-style-neumorphism` |
+| Material, Android, MD3 | `ui-style-material` |
+| Retro, Y2K, pixel, Frutiger Aero | `ui-style-retro` |
+| Terminal, TUI, CLI, Bloomberg | `ui-style-terminal` |
+| Minimal, flat, quiet | `ui-style-minimal` |
+| Skeuomorphic, realistic, physical | `ui-style-skeuomorphism` |
+| Anything else, or no style named | `ui-style-playbook` |
+
 ## Product decision matrix
 
 | Product | Primary task | Best system | Why | Avoid |
@@ -93,6 +112,8 @@ status or chart categories; pair color with text, shape, icon, or pattern.
 ## Chart selection
 
 Each chart answers one question. If chart lacks question, comparison, and next decision, remove it.
+
+For chart construction, color roles, and accessibility, load `data-visualization`.
 
 | Question | Chart | Rule | Accessibility |
 |---|---|---|---|

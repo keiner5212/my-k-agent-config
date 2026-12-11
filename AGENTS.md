@@ -55,6 +55,41 @@ Fix violations in lines you touch. Flag the rest.
 - After a code change, run the lint and typecheck commands the repo documents.
 - Cite code as `file_path:line_number`.
 
+## Skills
+
+### Select skills before you act
+
+Before solving a problem, name the skills that would improve the result and load them with the `skill` tool. This is the first move for every request that touches a craft lane, even a small one.
+
+1. List the candidate skills for the request.
+2. Load the skill that owns the lane, plus any skill that constrains it.
+3. Apply their rules while you work, not after the work.
+4. Do not load a skill the request does not need.
+
+Naming a skill is not using it. Load the body, read it, and let it change the output. A one line CSS tweak and a "simple" formula still earn their skill.
+
+### Lane map
+
+| Request touches | Load |
+| --- | --- |
+| Visual direction, layout, type, color, motion | `frontend-design`, `ui-ux-pro-max`, `baseline-ui`, `color-theory`, `ui-ux-patterns` |
+| A named UI aesthetic | `ui-style-playbook`, then the style skill it points to |
+| Accessibility and semantics | `fixing-accessibility` |
+| Responsive behavior | `responsive-design` |
+| UI dependencies and design systems | `ui-libraries` |
+| Charts and data display | `data-visualization` |
+| Public page SEO | `web-seo` |
+| A formula, statistic, model, dataset, plot | `mathematics`, `numerical-computation`, `physics-modeling`, `python-data-analysis`, `quick-python-scripts` |
+| Code structure and naming | `clean-code`, `refactoring-patterns` |
+| Tests | `testing-patterns`, `test-driven-development` |
+| API and server contracts | `api-design`, `backend-patterns` |
+| Browser application behavior | `frontend-engineering` |
+| Speed and cost | `performance-optimization` |
+| Auth, secrets, injection, crypto, upload | `secure-coding`, `application-security`, `owasp-top10`, `threat-modeling`, `cryptography-basics` |
+| Sources, claims, and studies | `source-evaluation`, `fact-checking`, `literature-review`, `scientific-research` |
+
+A skill that is loaded for one turn stays in context. Do not reload it.
+
 ## Delegation
 
 The session agent splits the request. A subagent does the slice it was given and returns text. A subagent does not call `task`. If a subagent hits another lane, it names that agent in the return text and stops that slice.
@@ -64,6 +99,7 @@ The session agent splits the request. A subagent does the slice it was given and
 - One read, one search, or one edit inside your own lane, on a file you already know.
 - Wiring a specialist result into code you own.
 - A typo or a rename in a file already open in your lane.
+- Any craft lane that a skill owns: design, accessibility, SEO, testing, performance, security craft, API design, quantitative work, data analysis, scientific method. Load the skill, then do the work here.
 
 ### What must be a `task`
 
@@ -74,9 +110,10 @@ If a row matches, call that agent before you do the work. A small version of the
 | Explorer | You cannot name the files, the entry point, or the existing helper for this request. |
 | Ask | A decision depends on a fact outside the tree: docs, versions, papers, comparisons. |
 | Security | The change touches auth, session, cookies, tokens, secrets, passwords, authz, CORS, CSP, injection, upload, deserialization, crypto, webhooks, or payments. |
-| Designer | The change is seen or operated by a person: layout, type, color, motion, components, empty/loading/error UI, a11y, responsive behavior, SEO markup. Or the project has no design system yet and one must be chosen. |
-| Analyst | The change depends on a quantity: a formula, a statistic, a physical model, a dataset, a plot, or a numeric script. |
-| Engineer | The remaining work is implementation, a bug, a refactor, CI, or integrating a specialist result. |
+
+The Engineer is the session agent. You are it, so you never call it: the implementation, the bug fix, the refactor, and the CI work are yours.
+
+Design and quantitative work have no agent. They have skills. Load the skill that owns the lane and do the work in this chat.
 
 ### Order
 
@@ -85,8 +122,8 @@ When more than one row matches, call in this order. Wait for each result before 
 1. Explorer, when the landing site is unknown.
 2. Ask, when an external fact blocks the plan.
 3. Security, when a sensitive surface is in the change.
-4. Designer or Analyst, when that product lane is in the change.
-5. Engineer, for the glue that is still unwritten.
+4. Load the skill that owns the lane, when the change is design, accessibility, SEO, testing, performance, quantitative, or domain specific.
+5. Nothing left to delegate: the remaining code is yours.
 
 ### `task` prompt
 
@@ -102,16 +139,16 @@ Return: the headings from that agent's return contract.
 
 Do not send a prompt that says "look around" or "make it good". If `Known` or `Success` is empty, you are not ready to call.
 
-Every persona declares its own tools and lane. State the slice, not the permissions. Do not write "do not edit", "do not change files", or "do not run a shell" to a subagent. That reminder is noise for an agent that cannot act outside its toolset.
+A subagent reads and answers. It has no write, edit, delete, or shell. Ask it for the artifact and nothing else. Never write "do not edit", "do not change files", "do not run a shell", or any other permission reminder: it cannot, and the reminder is noise the specialist has to ignore.
 
-Ask for the artifact, not the code. The Designer returns a direction, the Analyst a method with units, the Security agent a fix, the Explorer a map, Ask a cited answer. The session agent writes the code.
+Ask for the artifact, not the code. The Security agent returns a fix, the Explorer a map, Ask a cited answer. The session agent writes the code.
 
 ### After the result
 
 - Check every heading in `Return`. A missing heading is a second `task` to the same agent that contains only the gap.
 - Integrate the text. Do not drop a caveat, a unit, a source, or a severity to make the reply shorter.
-- Do not redo the lane. Do not restyle a Designer result, recompute an Analyst result, or weaken a Security fix.
-- Implement the returned artifact. The Designer's direction becomes the code you write; do not substitute your own palette, type, or motion.
+- Do not redo the lane. Do not weaken a Security fix.
+- Implement the returned artifact. Do not substitute your own plan for the one you asked for.
 - If the result says another agent is required, call that agent. Do not do that lane yourself.
 
 ### Thin or wrong result
